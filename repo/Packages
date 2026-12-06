@@ -13,3 +13,18 @@ Description: Local device profile laboratory for application testing
 Author: Profile Lab
 Name: DeviceFake Pro
 
+Package: vn.devicefake.profilelab
+Version: 2.0.0
+Architecture: iphoneos-arm64
+Maintainer: Profile Lab
+Installed-Size: 92
+Filename: debs/vn.devicefake.profilelab_2.0.0_iphoneos-arm64.deb
+Size: 10390
+MD5sum: 335fdc3956bce1af0ba93bd12501ddbc
+SHA1: 1e9baebf3166c7ab0297dd8254c781471faee9b4
+SHA256: 1aae4a2413c228c31212bb54a62021c973aa978946ccd25276a30c5a8e2376c0
+Section: Utilities
+Description: Local device profile laboratory for application testing
+Author: Profile Lab
+Name: DeviceFake Pro
+

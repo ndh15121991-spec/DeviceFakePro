@@ -1,31 +1,32 @@
 #import <UIKit/UIKit.h>
 @interface Lab : UIViewController
-@property UISegmentedControl *models;
-@property UITextField *version;
-@property UILabel *status;
+@property(nonatomic,strong) UIStackView *stack;
+@property(nonatomic,strong) UIButton *modelButton,*iosButton;
+@property(nonatomic,strong) UILabel *status;
+@property(nonatomic,copy) NSString *model,*version;
 @end
 @implementation Lab
-- (void)viewDidLoad {
- [super viewDidLoad]; self.view.backgroundColor=UIColor.systemBackgroundColor;
- UIStackView *s=[UIStackView new]; s.axis=UILayoutConstraintAxisVertical; s.spacing=20; s.translatesAutoresizingMaskIntoConstraints=NO; [self.view addSubview:s];
- [NSLayoutConstraint activateConstraints:@[[s.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:24],[s.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:20],[s.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-20]]];
- UILabel *title=[UILabel new]; title.text=@"DeviceFake Pro"; title.font=[UIFont boldSystemFontOfSize:28]; [s addArrangedSubview:title];
- UILabel *note=[UILabel new]; note.numberOfLines=0; note.text=@"Profile kiểm thử cục bộ • Pro Max\nKhông thay đổi nhận dạng hệ thống."; [s addArrangedSubview:note];
- self.models=[[UISegmentedControl alloc] initWithItems:@[@"13",@"14",@"15",@"16",@"17"]]; self.models.selectedSegmentIndex=0; [s addArrangedSubview:self.models];
- self.version=[UITextField new]; self.version.borderStyle=UITextBorderStyleRoundedRect; self.version.placeholder=@"iOS mô phỏng, ví dụ 18.5"; self.version.text=@"18.5"; [s addArrangedSubview:self.version];
- NSDictionary *p=[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"profile"]; if(p){ NSInteger i=[p[@"index"] integerValue]; if(i>=0 && i<5) self.models.selectedSegmentIndex=i; self.version.text=p[@"ios"]; }
- for(NSArray *item in @[@[@"Lưu profile",@"save"],@[@"Xuất JSON",@"exportProfile"],@[@"Khôi phục mặc định",@"reset"]]) { UIButton *b=[UIButton buttonWithType:UIButtonTypeSystem]; [b setTitle:item[0] forState:UIControlStateNormal]; [b addTarget:self action:NSSelectorFromString(item[1]) forControlEvents:UIControlEventTouchUpInside]; [s addArrangedSubview:b]; }
- self.status=[UILabel new]; self.status.numberOfLines=0; [s addArrangedSubview:self.status];
-}
-- (NSDictionary *)profile { NSInteger i=self.models.selectedSegmentIndex; return @{@"index":@(i),@"model":[NSString stringWithFormat:@"iPhone %ld Pro Max",(long)i+13],@"ios":self.version.text?:@"",@"scope":@"local-test-fixture"}; }
-- (void)save { [[NSUserDefaults standardUserDefaults] setObject:[self profile] forKey:@"profile"]; self.status.text=@"Đã lưu profile cục bộ."; }
-- (void)exportProfile { NSData *d=[NSJSONSerialization dataWithJSONObject:[self profile] options:NSJSONWritingPrettyPrinted error:nil]; NSString *json=[[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding]; UIActivityViewController *a=[[UIActivityViewController alloc] initWithActivityItems:@[json] applicationActivities:nil]; a.popoverPresentationController.sourceView=self.view; [self presentViewController:a animated:YES completion:nil]; }
-- (void)reset { [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"profile"]; self.models.selectedSegmentIndex=0; self.version.text=@"18.5"; self.status.text=@"Đã đặt lại profile."; }
+- (UIColor *)panel { return [UIColor colorWithRed:.09 green:.14 blue:.22 alpha:1]; }
+- (UILabel *)label:(NSString *)text size:(CGFloat)size color:(UIColor *)color { UILabel *l=[UILabel new]; l.text=text; l.font=[UIFont systemFontOfSize:size weight:UIFontWeightMedium]; l.textColor=color; l.numberOfLines=0; return l; }
+- (UIButton *)button:(NSString *)text action:(SEL)action { UIButton *b=[UIButton buttonWithType:UIButtonTypeSystem]; [b setTitle:text forState:UIControlStateNormal]; [b setTitleColor:UIColor.whiteColor forState:UIControlStateNormal]; b.titleLabel.font=[UIFont systemFontOfSize:16 weight:UIFontWeightSemibold]; b.backgroundColor=[self panel]; b.layer.cornerRadius=12; [b.heightAnchor constraintGreaterThanOrEqualToConstant:50].active=YES; [b addTarget:self action:action forControlEvents:UIControlEventTouchUpInside]; [self.stack addArrangedSubview:b]; return b; }
+- (NSArray *)models { return @[@"iPhone 11 Pro Max",@"iPhone 12 Pro Max",@"iPhone 13 Pro Max",@"iPhone 14 Pro Max",@"iPhone 15 Pro Max",@"iPhone 16 Pro Max",@"iPhone 17 Pro Max"]; }
+- (NSArray *)versions { return @[@"16.7",@"17.7",@"18.0",@"18.3",@"18.5",@"18.6",@"26.0"]; }
+- (void)viewDidLoad { [super viewDidLoad]; self.overrideUserInterfaceStyle=UIUserInterfaceStyleDark; self.view.backgroundColor=[UIColor colorWithRed:.03 green:.05 blue:.09 alpha:1]; UIScrollView *scroll=[UIScrollView new]; scroll.translatesAutoresizingMaskIntoConstraints=NO; [self.view addSubview:scroll]; self.stack=[UIStackView new]; self.stack.axis=UILayoutConstraintAxisVertical; self.stack.spacing=12; self.stack.translatesAutoresizingMaskIntoConstraints=NO; [scroll addSubview:self.stack]; [NSLayoutConstraint activateConstraints:@[[scroll.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],[scroll.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor],[scroll.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],[scroll.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],[self.stack.topAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.topAnchor constant:20],[self.stack.bottomAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.bottomAnchor constant:-20],[self.stack.leadingAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.leadingAnchor constant:16],[self.stack.trailingAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.trailingAnchor constant:-16],[self.stack.widthAnchor constraintEqualToAnchor:scroll.frameLayoutGuide.widthAnchor constant:-32]]];
+UIColor *muted=[UIColor colorWithWhite:.7 alpha:1]; [self.stack addArrangedSubview:[self label:@"DeviceFake Pro" size:28 color:UIColor.whiteColor]]; [self.stack addArrangedSubview:[self label:@"PROFILE LAB • V2.0" size:13 color:UIColor.systemBlueColor]]; [self.stack addArrangedSubview:[self label:[NSString stringWithFormat:@"THIẾT BỊ THỰC TẾ\n%@ • iOS %@",UIDevice.currentDevice.model,UIDevice.currentDevice.systemVersion] size:16 color:muted]]; [self.stack addArrangedSubview:[self label:@"PROFILE KIỂM THỬ CỤC BỘ" size:13 color:muted]]; NSDictionary *p=[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"lab.v2"]; self.model=p[@"model"] ?: @"iPhone 16 Pro Max"; self.version=p[@"ios"] ?: @"18.5"; self.modelButton=[self button:@"" action:@selector(pickModel)]; self.iosButton=[self button:@"" action:@selector(pickIOS)]; UIButton *random=[self button:@"Tạo profile ngẫu nhiên" action:@selector(randomize)]; random.backgroundColor=UIColor.systemBlueColor; [self button:@"Lưu profile" action:@selector(save)]; [self button:@"Xuất JSON" action:@selector(exportProfile)]; [self button:@"Khôi phục mặc định" action:@selector(reset)]; self.status=[self label:@"Không thay đổi nhận dạng hệ thống." size:14 color:muted]; [self.stack addArrangedSubview:self.status]; [self refresh]; }
+- (void)refresh { [self.modelButton setTitle:self.model forState:UIControlStateNormal]; [self.iosButton setTitle:[@"iOS " stringByAppendingString:self.version] forState:UIControlStateNormal]; }
+- (void)pick:(NSArray *)items model:(BOOL)isModel { UIAlertController *a=[UIAlertController alertControllerWithTitle:isModel?@"Chọn dòng máy":@"Chọn iOS" message:@"Dữ liệu mô phỏng" preferredStyle:UIAlertControllerStyleActionSheet]; for(NSString *item in items) { [a addAction:[UIAlertAction actionWithTitle:item style:UIAlertActionStyleDefault handler:^(UIAlertAction *x){ if(isModel) self.model=item; else self.version=item; [self refresh]; self.status.text=@"Chưa lưu thay đổi."; }]]; } [a addAction:[UIAlertAction actionWithTitle:@"Hủy" style:UIAlertActionStyleCancel handler:nil]]; a.popoverPresentationController.sourceView=isModel?self.modelButton:self.iosButton; [self presentViewController:a animated:YES completion:nil]; }
+- (void)pickModel { [self pick:[self models] model:YES]; }
+- (void)pickIOS { [self pick:[self versions] model:NO]; }
+- (void)randomize { NSArray *m=[self models]; self.model=m[arc4random_uniform((uint32_t)m.count)]; self.version=@"26.0"; [self refresh]; self.status.text=@"Đã tạo dữ liệu kiểm thử, chưa lưu."; }
+- (NSDictionary *)profile { return @{@"scope":@"local-test-fixture",@"model":self.model,@"ios":self.version}; }
+- (void)save { [[NSUserDefaults standardUserDefaults] setObject:[self profile] forKey:@"lab.v2"]; self.status.text=@"Đã lưu profile cục bộ."; }
+- (void)exportProfile { NSData *d=[NSJSONSerialization dataWithJSONObject:[self profile] options:NSJSONWritingPrettyPrinted error:nil]; NSString *s=[[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding]; if(!s)return; UIActivityViewController *a=[[UIActivityViewController alloc] initWithActivityItems:@[s] applicationActivities:nil]; a.popoverPresentationController.sourceView=self.view; [self presentViewController:a animated:YES completion:nil]; }
+- (void)reset { [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"lab.v2"]; self.model=@"iPhone 16 Pro Max"; self.version=@"18.5"; [self refresh]; self.status.text=@"Đã khôi phục mặc định."; }
 @end
 @interface Delegate : UIResponder <UIApplicationDelegate>
-@property (nonatomic, strong) UIWindow *window;
+@property(nonatomic,strong) UIWindow *window;
 @end
 @implementation Delegate
 - (BOOL)application:(UIApplication *)app didFinishLaunchingWithOptions:(NSDictionary *)options { self.window=[[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds]; self.window.rootViewController=[Lab new]; [self.window makeKeyAndVisible]; return YES; }
 @end
-int main(int argc,char **argv){ @autoreleasepool { return UIApplicationMain(argc,argv,nil,NSStringFromClass(Delegate.class)); } }
+int main(int argc,char *argv[]) { @autoreleasepool { return UIApplicationMain(argc,argv,nil,NSStringFromClass([Delegate class])); } }

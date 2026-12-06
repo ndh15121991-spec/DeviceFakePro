@@ -1,4 +1,4 @@
-"name: Build Sileo Repo
+name: Build Sileo Repo
 
 on:
   workflow_dispatch:

@@ -23,7 +23,7 @@
 - (void)reset { [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"profile"]; self.models.selectedSegmentIndex=0; self.version.text=@"18.5"; self.status.text=@"Đã đặt lại profile."; }
 @end
 @interface Delegate : UIResponder <UIApplicationDelegate>
-@property UIWindow *window;
+@property (nonatomic, strong) UIWindow *window;
 @end
 @implementation Delegate
 - (BOOL)application:(UIApplication *)app didFinishLaunchingWithOptions:(NSDictionary *)options { self.window=[[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds]; self.window.rootViewController=[Lab new]; [self.window makeKeyAndVisible]; return YES; }

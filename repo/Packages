@@ -1,0 +1,15 @@
+Package: vn.devicefake.profilelab
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Profile Lab
+Installed-Size: 76
+Filename: debs/vn.devicefake.profilelab_1.0.0_iphoneos-arm64.deb
+Size: 8354
+MD5sum: eb61666ebec0d9df08b193941f1023e6
+SHA1: 0859937f7d6d20084c81b0b20bdebd1660470f6c
+SHA256: a6ec615a9af34cfe20f3bc67905ce88b2a6d8f919f953e5cdebc50e6fc2cc2f5
+Section: Utilities
+Description: Local device profile laboratory for application testing
+Author: Profile Lab
+Name: DeviceFake Pro
+

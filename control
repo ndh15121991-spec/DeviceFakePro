@@ -1,6 +1,6 @@
 Package: vn.devicefake.profilelab
 Name: DeviceFake Pro
-Version: 1.0.0
+Version: 2.0.0
 Architecture: iphoneos-arm64
 Description: Local device profile laboratory for application testing
 Maintainer: Profile Lab

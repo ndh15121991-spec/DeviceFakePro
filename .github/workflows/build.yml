@@ -1,16 +1,36 @@
-name: Profile Lab Check
+name: Build Profile Lab
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  check:
+  build:
     runs-on: macos-latest
+
     steps:
       - uses: actions/checkout@v4
-      - name: Check project
+
+      - name: Install dependencies
+        run: brew install ldid dpkg
+
+      - name: Install Theos
         run: |
-          ls -la
-          find . -name Info.plist
-          cat Makefile
-          cat control
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Check SDK
+        run: xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Build package
+        run: make package FINALPACKAGE=1
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProfileLab-DEB
+          path: packages/*.deb
+          if-no-files-found: error
+
